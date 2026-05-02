@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duty Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>Duty Calendar</h1>
+        <p>Manage duties, tasks, Malta holidays, and reminders.</p>
+      </div>
+
+      <div class="month-nav">
+        <button id="prevMonth" type="button">‹</button>
+        <h2 id="monthLabel"></h2>
+        <button id="nextMonth" type="button">›</button>
+      </div>
+    </header>
+
+    <section class="actions">
+      <button id="todayBtn" type="button">Today</button>
+      <button id="notifyBtn" type="button">Enable Notifications</button>
+
+      <div class="legend">
+        <span><i class="dot anne"></i> Anne</span>
+        <span><i class="dot jai"></i> Jai</span>
+        <span><i class="dot task"></i> Task</span>
+        <span><i class="dot holiday"></i> Malta Holiday</span>
+      </div>
+    </section>
+
+    <section class="calendar-panel">
+      <div class="weekdays">
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+        <div>Sun</div>
+      </div>
+
+      <div id="calendar" class="calendar-grid"></div>
+    </section>
+  </main>
+
+  <div id="dayModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalDateTitle"></h3>
+          <p id="holidayText"></p>
+        </div>
+        <button id="closeModal" class="close-btn" type="button">×</button>
+      </div>
+
+      <section class="modal-section">
+        <h4>Duty Schedule</h4>
+        <div id="dutyList" class="entry-list"></div>
+
+        <form id="dutyForm" class="form">
+          <input type="hidden" id="editingDutyId" />
+
+          <label>
+            Name
+            <select id="person">
+              <option value="anne">Anne</option>
+              <option value="jai">Jai</option>
+            </select>
+          </label>
+
+          <label>
+            Duty
+            <select id="dutyType">
+              <option value="Day Shift 7am-8pm">Day Shift 7am-8pm</option>
+              <option value="Night Shift 7pm-8am">Night Shift 7pm-8am</option>
+              <option value="Half day 7am-12pm">Half day 7am-12pm</option>
+              <option value="Half day 7am-2pm">Half day 7am-2pm</option>
+              <option value="Sick Leave">Sick Leave</option>
+              <option value="Vacation Leave">Vacation Leave</option>
+            </select>
+          </label>
+
+          <div class="form-actions">
+            <button id="saveDutyBtn" type="submit">Save Duty</button>
+            <button id="cancelDutyEditBtn" class="secondary hidden" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="modal-section">
+        <h4>Task Scheduler</h4>
+        <p class="notice">Task reminders use the exact saved reminder time. Keep this calendar tab open.</p>
+        <div id="taskList" class="entry-list"></div>
+
+        <form id="taskForm" class="form">
+          <input type="hidden" id="editingTaskId" />
+
+          <label>
+            Task
+            <textarea id="taskText" rows="3" placeholder="Type task for this day..." required></textarea>
+          </label>
+
+          <label>
+            Reminder
+            <input id="taskReminder" type="datetime-local" required />
+          </label>
+
+          <div class="form-actions">
+            <button id="saveTaskBtn" type="submit">Save Task</button>
+            <button id="cancelTaskEditBtn" class="secondary hidden" type="button">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

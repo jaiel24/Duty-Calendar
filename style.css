@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f7f9;
+  color: #102033;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.month-nav h2 {
+  min-width: 210px;
+  text-align: center;
+  margin: 0;
+  font-size: 21px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #344054;
+  color: white;
+  cursor: pointer;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+.secondary {
+  background: #e4e7ec;
+  color: #344054;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  color: #475467;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  border: 1px solid transparent;
+}
+
+.dot.anne {
+  background: #dbeafe;
+  border-color: #7aa2d6;
+}
+
+.dot.jai {
+  background: #fce7f3;
+  border-color: #d98ab5;
+}
+
+.dot.task {
+  background: #dcfce7;
+  border-color: #7fb58b;
+}
+
+.dot.holiday {
+  background: #fff3cd;
+  border-color: #e6c45c;
+}
+
+.calendar-panel {
+  background: white;
+  border: 1px solid #e4e7ec;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #f2f4f7;
+  border-bottom: 1px solid #e4e7ec;
+}
+
+.weekdays div {
+  text-align: center;
+  padding: 11px 0;
+  font-weight: 700;
+  color: #475467;
+  font-size: 13px;
+  border-right: 1px solid #e4e7ec;
+}
+
+.weekdays div:last-child {
+  border-right: none;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.day {
+  min-height: 128px;
+  position: relative;
+  text-align: left;
+  border: none;
+  border-right: 1px solid #e4e7ec;
+  border-bottom: 1px solid #e4e7ec;
+  background: #fff;
+  color: #102033;
+  border-radius: 0;
+  padding: 27px 8px 8px;
+  overflow: hidden;
+}
+
+.day:nth-child(7n) {
+  border-right: none;
+}
+
+.day:hover {
+  background: #f9fafb;
+  opacity: 1;
+}
+
+.day.outside {
+  background: #fafafa;
+  color: #98a2b3;
+}
+
+.day.today {
+  outline: 2px solid #667085;
+  outline-offset: -2px;
+}
+
+.date-number {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.holiday-pill,
+.duty-pill,
+.task-pill {
+  display: block;
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.holiday-pill {
+  background: #fff3cd;
+  color: #7a5b00;
+  text-align: center;
+}
+
+.duty-pill.anne {
+  background: #dbeafe;
+  border-left: 4px solid #7aa2d6;
+  color: #243b53;
+}
+
+.duty-pill.jai {
+  background: #fce7f3;
+  border-left: 4px solid #d98ab5;
+  color: #243b53;
+}
+
+.task-pill {
+  background: #dcfce7;
+  border-left: 4px solid #7fb58b;
+  color: #24442b;
+}
+
+.more-text {
+  display: block;
+  color: #667085;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 20px 40px rgba(16, 24, 40, 0.18);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e4e7ec;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+#holidayText {
+  margin: 4px 0 0;
+  color: #7a5b00;
+  font-size: 13px;
+}
+
+.close-btn {
+  background: transparent;
+  color: #344054;
+  font-size: 28px;
+  padding: 0 6px;
+}
+
+.modal-section {
+  border-bottom: 1px solid #e4e7ec;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.modal-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.modal-section h4 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.entry-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.entry-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.entry-card strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.entry-card small {
+  color: #667085;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.entry-actions button {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.delete-btn {
+  background: #b42318;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: #475467;
+  font-size: 13px;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.empty-text {
+  color: #667085;
+  margin: 0;
+  font-size: 14px;
+}
+
+.notice {
+  color: #667085;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+@media (max-width: 780px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .month-nav h2 {
+    min-width: 180px;
+  }
+
+  .day {
+    min-height: 108px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .holiday-pill,
+  .duty-pill,
+  .task-pill {
+    font-size: 10px;
+  }
+}
+
+
+#reminderPopup {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  width: min(340px, calc(100vw - 40px));
+}
+
+.reminder-popup-card {
+  background: #102033;
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(16, 24, 40, 0.35);
+  padding: 16px;
+}
+
+.reminder-popup-card strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.reminder-popup-card p {
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+.reminder-popup-card button {
+  background: white;
+  color: #102033;
+}
