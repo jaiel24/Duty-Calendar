@@ -439,3 +439,8 @@ textarea {
   background: white;
   color: #102033;
 }
+
+.email-note {
+  color: #667085;
+  font-size: 12px;
+}

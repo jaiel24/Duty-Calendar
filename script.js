@@ -32,6 +32,8 @@ let notificationTimers = [];
 
 const DUTY_KEY = "dutyCalendarV6Duties";
 const TASK_KEY = "dutyCalendarV6Tasks";
+const EMAIL_TO = "anicetojm@gmail.com";
+const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL_TO;
 
 const fixedMaltaHolidays = {
   "01-01": "New Year's Day",
@@ -63,6 +65,55 @@ function getTasks() {
 
 function saveTasks(tasks) {
   localStorage.setItem(TASK_KEY, JSON.stringify(tasks));
+}
+
+function getPersonName(person) {
+  return person === "anne" ? "Anne" : "Jai";
+}
+
+async function sendCalendarEmail(action, itemType, details) {
+  const subject = `Duty Calendar ${action}: ${itemType}`;
+
+  const messageLines = [
+    `Action: ${action}`,
+    `Type: ${itemType}`,
+    `Date: ${details.date || selectedDateKey || ""}`,
+    details.person ? `Name: ${getPersonName(details.person)}` : "",
+    details.duty ? `Duty: ${details.duty}` : "",
+    details.text ? `Task: ${details.text}` : "",
+    details.reminder ? `Reminder: ${details.reminder.replace("T", " ")}` : "",
+    "",
+    "Sent from Duty Calendar app"
+  ].filter(Boolean);
+
+  try {
+    const response = await fetch(EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _captcha: "false",
+        app: "Duty Calendar",
+        action: action,
+        type: itemType,
+        date: details.date || selectedDateKey || "",
+        name: details.person ? getPersonName(details.person) : "",
+        duty: details.duty || "",
+        task: details.text || "",
+        reminder: details.reminder ? details.reminder.replace("T", " ") : "",
+        message: messageLines.join("\n")
+      })
+    });
+
+    if (!response.ok) {
+      console.warn("Email notification was not accepted by the email service.");
+    }
+  } catch (error) {
+    console.warn("Email notification failed. Check internet connection or FormSubmit confirmation.", error);
+  }
 }
 
 function makeId() {
@@ -251,7 +302,7 @@ function renderDayDuties() {
   dayDuties.forEach(duty => {
     const card = document.createElement("div");
     card.className = "entry-card";
-    const personName = duty.person === "anne" ? "Anne" : "Jai";
+    const personName = getPersonName(duty.person);
 
     card.innerHTML = `
       <div>
@@ -333,9 +384,14 @@ function addOrUpdateDuty(event) {
     duty: dutyTypeInput.value
   };
 
+  let emailAction = "Added";
+
   if (editingId) {
     const index = duties.findIndex(duty => duty.id === editingId);
-    if (index !== -1) duties[index] = { ...duties[index], ...dutyData };
+    if (index !== -1) {
+      duties[index] = { ...duties[index], ...dutyData };
+      emailAction = "Updated";
+    }
   } else {
     duties.push({
       id: makeId(),
@@ -344,6 +400,7 @@ function addOrUpdateDuty(event) {
   }
 
   saveDuties(duties);
+  sendCalendarEmail(emailAction, "Duty", dutyData);
   clearDutyEditMode();
   renderDayDuties();
   renderCalendar();
@@ -380,9 +437,14 @@ function addOrUpdateTask(event) {
     notified: false
   };
 
+  let emailAction = "Added";
+
   if (editingId) {
     const index = tasks.findIndex(task => task.id === editingId);
-    if (index !== -1) tasks[index] = { ...tasks[index], ...taskData };
+    if (index !== -1) {
+      tasks[index] = { ...tasks[index], ...taskData };
+      emailAction = "Updated";
+    }
   } else {
     tasks.push({
       id: makeId(),
@@ -391,6 +453,7 @@ function addOrUpdateTask(event) {
   }
 
   saveTasks(tasks);
+  sendCalendarEmail(emailAction, "Task", taskData);
   clearTaskEditMode();
   setDefaultTaskReminder(new Date(selectedDateKey + "T00:00:00"));
   renderDayTasks();
@@ -427,8 +490,13 @@ function editTask(id) {
 function deleteDuty(id) {
   if (!confirm("Delete this duty?")) return;
 
-  const duties = getDuties().filter(duty => duty.id !== id);
+  const currentDuties = getDuties();
+  const deletedDuty = currentDuties.find(duty => duty.id === id);
+  const duties = currentDuties.filter(duty => duty.id !== id);
+
   saveDuties(duties);
+  if (deletedDuty) sendCalendarEmail("Deleted", "Duty", deletedDuty);
+
   clearDutyEditMode();
   renderDayDuties();
   renderCalendar();
@@ -437,8 +505,13 @@ function deleteDuty(id) {
 function deleteTask(id) {
   if (!confirm("Delete this task?")) return;
 
-  const tasks = getTasks().filter(task => task.id !== id);
+  const currentTasks = getTasks();
+  const deletedTask = currentTasks.find(task => task.id === id);
+  const tasks = currentTasks.filter(task => task.id !== id);
+
   saveTasks(tasks);
+  if (deletedTask) sendCalendarEmail("Deleted", "Task", deletedTask);
+
   clearTaskEditMode();
   renderDayTasks();
   renderCalendar();
